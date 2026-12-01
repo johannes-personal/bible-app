@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.14.1
+
+- The verse highlight keeps up with the BSB's narrators to the end of a chapter. It used to drift ahead, by about a verse at the end of John 2 with David. The estimate of where each verse starts now allows for:
+  - each narrator's chapter announcement and ending (David takes about 6 seconds before verse 1, Hays 3.5);
+  - the pauses at full stops, semicolons and commas.
+
+  The new estimate was fitted to where the verses really start in 24 recordings (8 chapters by all three narrators, found by transcribing them). The highlight is typically within a second of the narrator, and 9 times in 10 within 3 seconds, where it was 2 and 4.
+
 ## 1.14.0
 
 - **Recent passages** in the book and chapter picker: a row at the top with the last chapters read, newest first (up to eight, not counting the one open). Each shows the verse where reading stopped, e.g. "Isaiah 40:12", and a tap opens it there, that verse at the top. A chapter opened at a verse (John 3:16) keeps that verse until you scroll yourself. They're shown in the translation being read, and a chapter the translation lacks is left out.

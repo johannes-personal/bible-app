@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildSegments, estimateStarts, SpeechEngine, splitText, verseAt } from '../audio/engines'
+import john2 from './fixtures/john-2-narration.json'
 
 describe('verseAt', () => {
   const starts = [4, 9.7, 22.8, 31.6]
@@ -15,14 +16,29 @@ describe('verseAt', () => {
 })
 
 describe('estimateStarts', () => {
-  it('spreads verses over a recording by length, after the chapter is announced', () => {
-    const starts = estimateStarts(['The LORD is my shepherd; I shall not want.', 'He makes me lie down in green pastures.', 'Short.'], 60)
+  it('spreads verses over a recording by length and pauses, after the chapter is announced', () => {
+    const verses = ['The LORD is my shepherd; I shall not want.', 'He makes me lie down in green pastures.', 'Short.']
+    const starts = estimateStarts(verses, 60, 'hays')
     expect(starts).toHaveLength(3)
-    expect(starts[0]).toBe(3)
+    expect(starts[0]).toBe(3.5)
     expect(starts[1]).toBeGreaterThan(starts[0])
     expect(starts[2] - starts[1]).toBeLessThan(starts[1] - starts[0])
     expect(starts[2]).toBeLessThan(60)
+    // Each narrator takes their own time to announce the chapter.
+    expect(estimateStarts(verses, 60, 'david')[0]).toBe(6)
+    expect(estimateStarts(verses, 60, 'someone')[0]).toBe(4.5)
   })
+
+  it('keeps pace with John 2 as each narrator reads it', () => {
+    for (const [narrator, { duration, starts }] of Object.entries(john2.recordings)) {
+      const estimated = estimateStarts(john2.verses, duration, narrator)
+      const off = estimated.map((t, i) => Math.abs(t - starts[i]))
+      expect(off.reduce((a, b) => a + b, 0) / off.length, narrator).toBeLessThan(1)
+      // No drifting a verse behind by the end of the chapter.
+      expect(Math.max(...off), narrator).toBeLessThan(2.5)
+    }
+  })
+
   it('gives nothing without verses or a length', () => {
     expect(estimateStarts([], 60)).toEqual([])
     expect(estimateStarts(['A verse.'], NaN)).toEqual([])
