@@ -48,16 +48,30 @@ export function verseAt(starts: number[], t: number): number {
 }
 
 /**
- * Where each verse probably starts in a chapter's recording, from the verses' lengths: after
- * the narrator announces the chapter, and with a short pause between verses. Checked against
- * the pauses in the BSB's recordings (Genesis 1, Psalm 23, John 3, all three narrators), it is
- * typically within a second of a verse's start and nine times in ten within three.
+ * How each narrator paces a chapter: seconds before the first verse (the narrator announces
+ * the chapter) and after the last. Unknown narrators get something in between.
  */
-export function estimateStarts(verses: string[], duration: number): number[] {
+const PACE: Record<string, { intro: number; outro: number }> = {
+  david: { intro: 6, outro: 0 },
+  hays: { intro: 3.5, outro: 1.5 },
+  souer: { intro: 5, outro: 1.5 },
+}
+const DEFAULT_PACE = { intro: 4.5, outro: 1 }
+
+/**
+ * Where each verse probably starts in a chapter's recording, from the verses' lengths in
+ * characters, with a pause at each sentence or clause end (worth 10 characters) and a short one
+ * at each comma or dash (2). Fitted to the BSB's recordings, whose verse starts were found by
+ * transcribing them (8 chapters, all three narrators, 744 verses): typically within a second,
+ * nine times in ten within three, also for chapters left out of the fit.
+ */
+export function estimateStarts(verses: string[], duration: number, narrator?: string): number[] {
   if (!verses.length || !(duration > 0)) return []
-  const intro = Math.min(3, duration * 0.05)
-  const outro = Math.min(1.5, duration * 0.02)
-  const weights = verses.map((v) => v.length + 25)
+  const pace = PACE[narrator ?? ''] ?? DEFAULT_PACE
+  const intro = Math.min(pace.intro, duration * 0.1)
+  const outro = Math.min(pace.outro, duration * 0.05)
+  const count = (v: string, re: RegExp) => v.match(re)?.length ?? 0
+  const weights = verses.map((v) => v.length + 10 * count(v, /[.!?;:]/g) + 2 * count(v, /[,—]/g))
   const total = weights.reduce((a, b) => a + b, 0)
   const span = duration - intro - outro
   const starts: number[] = []
@@ -76,7 +90,14 @@ export class NarrationEngine implements Engine {
   private readonly cb: EngineCallbacks
   private readonly off: () => void
 
-  constructor(url: string, timingsPath: string | undefined, verses: string[], rate: number, cb: EngineCallbacks) {
+  constructor(
+    url: string,
+    timingsPath: string | undefined,
+    verses: string[],
+    narrator: string,
+    rate: number,
+    cb: EngineCallbacks,
+  ) {
     this.cb = cb
     const audio = (this.audio = new Audio(url))
     audio.preload = 'auto'
@@ -86,7 +107,7 @@ export class NarrationEngine implements Engine {
     // verse starts from its length, once the recording's length is known.
     const estimate = () => {
       if (this.starts.length || !Number.isFinite(audio.duration)) return
-      this.starts = estimateStarts(verses, audio.duration)
+      this.starts = estimateStarts(verses, audio.duration, narrator)
       if (this.pendingIndex !== undefined) this.jumpTo(this.pendingIndex)
       this.pendingIndex = undefined
     }
