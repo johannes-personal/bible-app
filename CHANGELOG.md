@@ -7,6 +7,11 @@
   - the pauses at full stops, semicolons and commas.
 
   The new estimate was fitted to where the verses really start in 24 recordings (8 chapters by all three narrators, found by transcribing them). The highlight is typically within a second of the narrator, and 9 times in 10 within 3 seconds, where it was 2 and 4.
+- On a phone held upright, the header has more room for the book and chapter:
+  - The Search button is just its magnifier, as it already was on the narrowest phones. In landscape it keeps its label.
+  - The chapter number always shows.
+  - A long book name switches to its usual abbreviation when the full name doesn't fit ("1 Thess 5" on an iPhone 15, "1 Thessalonians 5" on the larger phones), for English translations. In other languages it is shortened with "…".
+  - On the smallest phones (iPhone SE) the header buttons sit a little closer together.
 
 ## 1.14.0
 

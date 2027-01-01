@@ -176,6 +176,30 @@ button:disabled {
   flex-shrink: 1;
 }
 
+/* Book and chapter: the book name gives way (see PassageTitle), the chapter never does. */
+.passage-title {
+  position: relative;
+  display: inline-flex;
+  gap: 0.3em;
+}
+
+.passage-book {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.passage-chapter {
+  flex: none;
+}
+
+.passage-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* The translation abbreviation is short; let the book name give way instead. */
 .pill:not(.passage-pill) {
   flex-shrink: 0;
@@ -204,7 +228,8 @@ button:disabled {
   height: 18px;
 }
 
-@media (max-width: 400px) {
+/* Phones held upright (and anything narrow): Search is just its icon, so the passage has room. */
+@media (max-width: 400px), (max-width: 600px) and (orientation: portrait) {
   .study-link {
     width: 40px;
     padding: 0;
@@ -224,6 +249,24 @@ button:disabled {
   .header-inner > .study-link,
   .header-inner > .icon-button {
     width: 36px;
+  }
+}
+
+/* The smallest phones (iPhone SE): tighter still, so "1 Thess 5" fits. */
+@media (max-width: 360px) {
+  .header-inner {
+    gap: 2px;
+    padding: 0 8px;
+  }
+
+  .header-inner > .study-link,
+  .header-inner > .icon-button {
+    width: 32px;
+  }
+
+  .header-inner > .pill {
+    gap: 4px;
+    padding: 0 8px 0 12px;
   }
 }
 

@@ -20,6 +20,7 @@ import { Icon } from './components/Icon'
 import { ParallelPane } from './components/ParallelPane'
 import { SaveTranslation } from './components/Offline'
 import { PassagePicker } from './components/PassagePicker'
+import { PassageTitle } from './components/PassageTitle'
 import { rememberPassage } from './recent'
 import { PlayerBar } from './components/PlayerBar'
 import { ReaderSearch } from './components/ReaderSearch'
@@ -454,7 +455,16 @@ export default function App() {
           ) : (
             <>
               <button className="pill passage-pill" onClick={() => setPanel('passage')} aria-label="Choose book and chapter">
-                <span className="pill-text">{title || '…'}</span>
+                {data && !error ? (
+                  <PassageTitle
+                    bookId={data.book.id}
+                    book={data.book.name}
+                    chapter={data.chapter.number}
+                    english={languageKey(data.translation.language) === 'en'}
+                  />
+                ) : (
+                  <span className="pill-text">{title || '…'}</span>
+                )}
                 <Icon name="chevronDown" />
               </button>
               <button
