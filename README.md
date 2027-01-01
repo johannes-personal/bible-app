@@ -8,7 +8,7 @@ A simple, login-free Bible reader with listen-along audio.
 - **Book and chapter picker**, with the chapters read lately at the top (each at the verse where reading stopped), previous/next chapter buttons, and ←/→ keyboard shortcuts.
 - **Reading view** with section headings, poetry layout, footnotes, optional red letters, adjustable text size and light/sepia/dark themes.
 - **Listen along** with a per-chapter progress bar you can drag to seek:
-  - Recorded human narration (e.g. the Berean Standard Bible's three narrators), following along verse by verse. Where a recording comes without verse timings, where each verse starts is estimated from the verses' lengths.
+  - Recorded human narration (e.g. the Berean Standard Bible's three narrators), following along verse by verse. Where a recording comes without verse timings, where each verse starts is estimated from the verses' lengths and pauses, paced per narrator (fitted to the BSB's recordings, typically within a second).
   - The device's own text-to-speech voice for every other translation, in the translation's language.
   - The verse being read is highlighted and **auto-scrolls** into view. Scroll by hand and it pauses following until you tap **Follow along**.
   - Tap any verse while audio is active to jump there. Speed control, lock-screen controls, and optional continue-to-next-chapter.

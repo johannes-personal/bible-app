@@ -74,6 +74,7 @@ export function usePlayer({ chapter, verses, title, settings, onEnded, onNext, o
             chapter.thisChapterAudioLinks[sourceId],
             chapter.thisChapterAudioTimings?.[sourceId],
             verses,
+            sourceId,
             rate,
             callbacks,
           )
